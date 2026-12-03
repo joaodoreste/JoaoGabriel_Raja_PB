@@ -1,4 +1,6 @@
 import unittest
+import json
+from relatorio import Relatorio
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -132,6 +134,51 @@ class TestSentinela(unittest.TestCase):
             finally:
                 sentinela.fechar()
 
+class TestRelatorio(unittest.TestCase):
+
+    def test_calculo_alarmes_falsos(self):
+        relatorio = Relatorio()
+
+        for _ in range(90):
+            relatorio.registrar(False)
+
+        for _ in range(10):
+            relatorio.registrar(True, False)
+
+        for _ in range(20):
+            relatorio.registrar(True, True)
+
+        relatorio.consolidar()
+
+        metricas = relatorio.metricas
+
+        self.assertEqual(metricas["total_consultas"], 120)
+        self.assertEqual(metricas["consultas_dispensadas"], 90)
+        self.assertEqual(metricas["verificacoes_definitivas"], 30)
+        self.assertEqual(metricas["alarmes_falsos"], 10)
+        self.assertEqual(metricas["identificadores_encontrados"], 20)
+        self.assertEqual(metricas["identificadores_desconhecidos"], 100)
+
+        self.assertAlmostEqual(
+            metricas["taxa_observada_alarmes_falsos"], 0.10
+        )
+
+    def test_geracao_relatorio_json(self):
+        with TemporaryDirectory() as pasta:
+            caminho = Path(pasta) / "relatorio.json"
+
+            relatorio = Relatorio()
+            relatorio.registrar(True, True)
+            relatorio.consolidar()
+            relatorio.salvar(caminho)
+
+            self.assertTrue(caminho.exists())
+
+            with caminho.open(encoding="utf-8") as arquivo:
+                dados = json.load(arquivo)
+
+            self.assertEqual(dados["total_consultas"], 1)
+            self.assertEqual(dados["identificadores_encontrados"], 1)
 
 if __name__ == "__main__":
     unittest.main()

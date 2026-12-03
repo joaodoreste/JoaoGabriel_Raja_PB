@@ -73,6 +73,10 @@ class ConectaBrasil:
             pasta / "decisoes.csv"
         )
 
+        self.relatorio.salvar_historico(
+            pasta / "historico.txt"
+        )
+
         self.relatorio.salvar_componentes(
             pasta / "componentes.json"
         )

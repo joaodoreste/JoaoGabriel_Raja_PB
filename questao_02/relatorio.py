@@ -98,6 +98,18 @@ class Relatorio:
             escritor.writeheader()
             escritor.writerows(self.kruskal.decisoes)
 
+    def salvar_historico(self, caminho):
+        caminho = Path(caminho)
+        caminho.parent.mkdir(parents=True, exist_ok=True)
+
+        with caminho.open("w", encoding="utf-8") as arquivo:
+            for decisao in self.kruskal.decisoes:
+                arquivo.write(
+                    f"Conexão: {decisao['origem']} - {decisao['destino']}\n"
+                    f"Custo: {decisao['custo']}\n"
+                    f"Grupos independentes restantes: {decisao['grupos_restantes']}\n\n"
+                )
+
     def salvar_componentes(self, caminho):
         caminho = Path(caminho)
         caminho.parent.mkdir(parents=True, exist_ok=True)

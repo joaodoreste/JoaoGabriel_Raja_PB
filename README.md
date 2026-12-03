@@ -42,7 +42,8 @@ JoaoGabriel_Raja_PB/
 │   ├── main.py
 │   ├── gerar_dados.py
 │   ├── experimentos.py
-│   └── test_sentinela.py
+│   ├── test_sentinela.py
+│   └── relatorio_questao_01.pdf
 ├── questao_02/
 │   ├── dados/
 │   ├── resultados/
@@ -54,7 +55,8 @@ JoaoGabriel_Raja_PB/
 │   ├── main.py
 │   ├── gerar_dados.py
 │   ├── experimentos.py
-│   └── test_conecta_brasil.py
+│   ├── test_conecta_brasil.py
+│   └── relatorio_questao_02.pdf
 ├── .gitignore
 └── README.md
 ```
@@ -304,6 +306,11 @@ A solução utiliza:
 - Análise financeira.
 - Registro das decisões do algoritmo.
 - Monitoramento de tempo e memória.
+- Geração automática do histórico de conexões em TXT.
+- Exportação detalhada das decisões em CSV.
+- Exportação dos componentes independentes em JSON.
+- Apresentação das conexões selecionadas no terminal.
+- Identificação explícita da viabilidade do projeto.
 
 ### 6.3. Algoritmo de Kruskal
 
@@ -393,6 +400,42 @@ Para visualizar os parâmetros disponíveis:
 python main.py --help
 ```
 
+A execução do sistema apresenta as conexões selecionadas,
+os respectivos custos, a economia obtida e a situação
+final da rede.
+
+Exemplo de saída:
+
+```text
+Municípios analisados: 7
+Conexões disponíveis: 11
+
+Conexões selecionadas:
+
+6 - 7 | Custo: 3
+5 - 6 | Custo: 4
+1 - 3 | Custo: 5
+4 - 5 | Custo: 6
+3 - 4 | Custo: 7
+1 - 2 | Custo: 8
+
+Total de conexões: 6
+Custo total: 33
+
+Custo de todas as conexões: 88
+Economia obtida: 55
+Economia percentual: 62,50%
+
+Situação: REDE COMPLETAMENTE CONECTADA
+```
+
+Para evitar uma quantidade excessiva de informações no terminal,
+são exibidas até 100 conexões selecionadas.
+
+O histórico completo permanece disponível nos arquivos
+historico.txt e decisoes.csv.
+
+
 ### 6.7. Gerar os dados experimentais
 
 ```bash
@@ -413,19 +456,33 @@ permitindo a reprodução dos experimentos.
 
 ### 6.8. Testar uma rede desconectada
 
+Após gerar os dados experimentais, execute:
+
 ```bash
-python main.py --rede dados/rede_D.txt --resultados resultados/cenario_D --consultar 1 25 --consultar 1 100
+python main.py --rede dados/rede_D.txt --resultados resultados_validacao/cenario_D --consultar 1 25 --consultar 1 100
 ```
 
 Resultado esperado:
 
 ```text
-Rede conectada: False
-Quantidade de componentes: 2
+Situação: PROJETO INVIÁVEL — REDE DESCONECTADA
+Grupos independentes: 2
+Grupos completos disponíveis em componentes.json.
+O custo apresentado corresponde à floresta geradora mínima.
 
 Cidades 1 e 25: CONECTADAS
 Cidades 1 e 100: NÃO CONECTADAS
 ```
+
+O sistema identifica explicitamente a impossibilidade de
+conectar todos os municípios e disponibiliza os grupos
+independentes no arquivo componentes.json.
+
+Nesse cenário, não é calculada uma economia referente
+à construção de uma rede nacional completa.
+
+O diretório resultados_validacao permite realizar novos
+testes sem sobrescrever as métricas experimentais originais.
 
 ### 6.9. Executar os testes automatizados
 
@@ -453,6 +510,10 @@ Os testes abrangem:
 - Vértices isolados.
 - Registro das decisões.
 - Integração e geração de relatórios.
+- Geração automática do arquivo historico.txt.
+- Validação do conteúdo do histórico de conexões.
+- Validação dos custos registrados no histórico.
+- Validação da quantidade de grupos independentes após cada união.
 
 ### 6.10. Executar os experimentos
 
@@ -526,17 +587,72 @@ questao_02/resultados/
 ├── cenario_A/
 │   ├── componentes.json
 │   ├── decisoes.csv
+│   ├── historico.txt
 │   └── relatorio.json
 ├── cenario_B/
+│   ├── componentes.json
+│   ├── decisoes.csv
+│   ├── historico.txt
+│   └── relatorio.json
 ├── cenario_C/
+│   ├── componentes.json
+│   ├── decisoes.csv
+│   ├── historico.txt
+│   └── relatorio.json
 ├── cenario_D/
+│   ├── componentes.json
+│   ├── decisoes.csv
+│   ├── historico.txt
+│   └── relatorio.json
 ├── comparativo.csv
 ├── componentes.json
 ├── decisoes.csv
+├── historico.txt
 └── relatorio.json
 ```
 
-[Visualizar comparativo da Questão 2](questao_02/resultados/comparativo.csv)
+Descrição dos arquivos:
+
+| Arquivo | Finalidade |
+|---|---|
+| relatorio.json | Métricas de desempenho, custos e conectividade |
+| decisoes.csv | Registro detalhado das decisões do algoritmo |
+| historico.txt | Histórico textual das conexões selecionadas |
+| componentes.json | Identificação dos grupos de municípios conectados |
+| comparativo.csv | Comparação dos quatro cenários experimentais |
+
+O arquivo historico.txt registra cada conexão selecionada,
+seu respectivo custo e a quantidade de grupos independentes
+restantes após a união.
+
+Exemplo:
+
+```text
+Conexão: 6 - 7
+Custo: 3
+Grupos independentes restantes: 6
+
+Conexão: 5 - 6
+Custo: 4
+Grupos independentes restantes: 5
+```
+
+Os históricos foram gerados e conferidos para todos os cenários:
+
+| Cenário | Conexões registradas |
+|---|---:|
+| Exemplo do enunciado | 6 |
+| A | 99 |
+| B | 4.999 |
+| C | 49.999 |
+| D | 98 |
+
+- [Visualizar comparativo da Questão 2](questao_02/resultados/comparativo.csv)
+- [Visualizar histórico do exemplo](questao_02/resultados/historico.txt)
+- [Visualizar histórico do cenário A](questao_02/resultados/cenario_A/historico.txt)
+- [Visualizar histórico do cenário B](questao_02/resultados/cenario_B/historico.txt)
+- [Visualizar histórico do cenário C](questao_02/resultados/cenario_C/historico.txt)
+- [Visualizar histórico do cenário D](questao_02/resultados/cenario_D/historico.txt)
 
 ---
 
@@ -590,6 +706,15 @@ sintéticos e não representam valores financeiros reais.
 
 Os arquivos experimentais de entrada não são versionados,
 pois podem ser reproduzidos pelos scripts de geração.
+
+Na Operação Conecta Brasil, os tempos e a memória rastreada
+são medidos antes da exportação dos relatórios.
+
+A geração dos arquivos de saída não está incluída nas
+métricas de desempenho apresentadas.
+
+Os históricos textuais foram gerados posteriormente,
+preservando as métricas dos experimentos originais.
 
 ## 10. Relatórios técnicos
 

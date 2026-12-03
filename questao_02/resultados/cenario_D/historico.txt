@@ -1,0 +1,392 @@
+Conexão: 16 - 21
+Custo: 28
+Grupos independentes restantes: 99
+
+Conexão: 51 - 81
+Custo: 43
+Grupos independentes restantes: 98
+
+Conexão: 41 - 43
+Custo: 54
+Grupos independentes restantes: 97
+
+Conexão: 81 - 56
+Custo: 59
+Grupos independentes restantes: 96
+
+Conexão: 69 - 94
+Custo: 127
+Grupos independentes restantes: 95
+
+Conexão: 9 - 50
+Custo: 189
+Grupos independentes restantes: 94
+
+Conexão: 1 - 50
+Custo: 225
+Grupos independentes restantes: 93
+
+Conexão: 75 - 76
+Custo: 229
+Grupos independentes restantes: 92
+
+Conexão: 58 - 82
+Custo: 267
+Grupos independentes restantes: 91
+
+Conexão: 94 - 76
+Custo: 342
+Grupos independentes restantes: 90
+
+Conexão: 13 - 17
+Custo: 401
+Grupos independentes restantes: 89
+
+Conexão: 59 - 94
+Custo: 423
+Grupos independentes restantes: 88
+
+Conexão: 17 - 2
+Custo: 503
+Grupos independentes restantes: 87
+
+Conexão: 90 - 70
+Custo: 511
+Grupos independentes restantes: 86
+
+Conexão: 65 - 79
+Custo: 515
+Grupos independentes restantes: 85
+
+Conexão: 44 - 10
+Custo: 526
+Grupos independentes restantes: 84
+
+Conexão: 30 - 20
+Custo: 610
+Grupos independentes restantes: 83
+
+Conexão: 6 - 35
+Custo: 646
+Grupos independentes restantes: 82
+
+Conexão: 21 - 30
+Custo: 686
+Grupos independentes restantes: 81
+
+Conexão: 88 - 76
+Custo: 694
+Grupos independentes restantes: 80
+
+Conexão: 42 - 47
+Custo: 714
+Grupos independentes restantes: 79
+
+Conexão: 18 - 23
+Custo: 716
+Grupos independentes restantes: 78
+
+Conexão: 36 - 13
+Custo: 718
+Grupos independentes restantes: 77
+
+Conexão: 48 - 46
+Custo: 772
+Grupos independentes restantes: 76
+
+Conexão: 1 - 10
+Custo: 783
+Grupos independentes restantes: 75
+
+Conexão: 52 - 97
+Custo: 784
+Grupos independentes restantes: 74
+
+Conexão: 48 - 9
+Custo: 804
+Grupos independentes restantes: 73
+
+Conexão: 97 - 64
+Custo: 822
+Grupos independentes restantes: 72
+
+Conexão: 43 - 22
+Custo: 824
+Grupos independentes restantes: 71
+
+Conexão: 84 - 73
+Custo: 829
+Grupos independentes restantes: 70
+
+Conexão: 79 - 77
+Custo: 873
+Grupos independentes restantes: 69
+
+Conexão: 48 - 6
+Custo: 879
+Grupos independentes restantes: 68
+
+Conexão: 1 - 32
+Custo: 917
+Grupos independentes restantes: 67
+
+Conexão: 20 - 44
+Custo: 920
+Grupos independentes restantes: 66
+
+Conexão: 89 - 76
+Custo: 961
+Grupos independentes restantes: 65
+
+Conexão: 78 - 74
+Custo: 983
+Grupos independentes restantes: 64
+
+Conexão: 53 - 60
+Custo: 987
+Grupos independentes restantes: 63
+
+Conexão: 67 - 61
+Custo: 999
+Grupos independentes restantes: 62
+
+Conexão: 95 - 98
+Custo: 1036
+Grupos independentes restantes: 61
+
+Conexão: 38 - 28
+Custo: 1041
+Grupos independentes restantes: 60
+
+Conexão: 34 - 30
+Custo: 1085
+Grupos independentes restantes: 59
+
+Conexão: 45 - 49
+Custo: 1109
+Grupos independentes restantes: 58
+
+Conexão: 68 - 54
+Custo: 1119
+Grupos independentes restantes: 57
+
+Conexão: 34 - 40
+Custo: 1125
+Grupos independentes restantes: 56
+
+Conexão: 48 - 4
+Custo: 1125
+Grupos independentes restantes: 55
+
+Conexão: 78 - 52
+Custo: 1128
+Grupos independentes restantes: 54
+
+Conexão: 91 - 58
+Custo: 1130
+Grupos independentes restantes: 53
+
+Conexão: 86 - 81
+Custo: 1138
+Grupos independentes restantes: 52
+
+Conexão: 5 - 24
+Custo: 1140
+Grupos independentes restantes: 51
+
+Conexão: 49 - 21
+Custo: 1147
+Grupos independentes restantes: 50
+
+Conexão: 78 - 80
+Custo: 1164
+Grupos independentes restantes: 49
+
+Conexão: 4 - 22
+Custo: 1170
+Grupos independentes restantes: 48
+
+Conexão: 90 - 69
+Custo: 1189
+Grupos independentes restantes: 47
+
+Conexão: 39 - 47
+Custo: 1194
+Grupos independentes restantes: 46
+
+Conexão: 70 - 68
+Custo: 1226
+Grupos independentes restantes: 45
+
+Conexão: 8 - 35
+Custo: 1235
+Grupos independentes restantes: 44
+
+Conexão: 71 - 96
+Custo: 1236
+Grupos independentes restantes: 43
+
+Conexão: 25 - 23
+Custo: 1270
+Grupos independentes restantes: 42
+
+Conexão: 79 - 90
+Custo: 1276
+Grupos independentes restantes: 41
+
+Conexão: 18 - 21
+Custo: 1294
+Grupos independentes restantes: 40
+
+Conexão: 95 - 80
+Custo: 1299
+Grupos independentes restantes: 39
+
+Conexão: 27 - 20
+Custo: 1308
+Grupos independentes restantes: 38
+
+Conexão: 28 - 16
+Custo: 1389
+Grupos independentes restantes: 37
+
+Conexão: 69 - 55
+Custo: 1420
+Grupos independentes restantes: 36
+
+Conexão: 83 - 78
+Custo: 1477
+Grupos independentes restantes: 35
+
+Conexão: 98 - 67
+Custo: 1481
+Grupos independentes restantes: 34
+
+Conexão: 93 - 71
+Custo: 1495
+Grupos independentes restantes: 33
+
+Conexão: 82 - 64
+Custo: 1513
+Grupos independentes restantes: 32
+
+Conexão: 92 - 73
+Custo: 1546
+Grupos independentes restantes: 31
+
+Conexão: 71 - 94
+Custo: 1593
+Grupos independentes restantes: 30
+
+Conexão: 52 - 79
+Custo: 1613
+Grupos independentes restantes: 29
+
+Conexão: 73 - 54
+Custo: 1634
+Grupos independentes restantes: 28
+
+Conexão: 73 - 100
+Custo: 1647
+Grupos independentes restantes: 27
+
+Conexão: 9 - 39
+Custo: 1685
+Grupos independentes restantes: 26
+
+Conexão: 12 - 23
+Custo: 1696
+Grupos independentes restantes: 25
+
+Conexão: 65 - 99
+Custo: 1772
+Grupos independentes restantes: 24
+
+Conexão: 33 - 6
+Custo: 1869
+Grupos independentes restantes: 23
+
+Conexão: 15 - 9
+Custo: 1877
+Grupos independentes restantes: 22
+
+Conexão: 30 - 11
+Custo: 1892
+Grupos independentes restantes: 21
+
+Conexão: 89 - 51
+Custo: 1895
+Grupos independentes restantes: 20
+
+Conexão: 16 - 14
+Custo: 2074
+Grupos independentes restantes: 19
+
+Conexão: 25 - 17
+Custo: 2130
+Grupos independentes restantes: 18
+
+Conexão: 11 - 31
+Custo: 2145
+Grupos independentes restantes: 17
+
+Conexão: 7 - 19
+Custo: 2148
+Grupos independentes restantes: 16
+
+Conexão: 57 - 100
+Custo: 2241
+Grupos independentes restantes: 15
+
+Conexão: 87 - 91
+Custo: 2493
+Grupos independentes restantes: 14
+
+Conexão: 24 - 38
+Custo: 2497
+Grupos independentes restantes: 13
+
+Conexão: 3 - 10
+Custo: 2505
+Grupos independentes restantes: 12
+
+Conexão: 63 - 67
+Custo: 2532
+Grupos independentes restantes: 11
+
+Conexão: 19 - 41
+Custo: 2755
+Grupos independentes restantes: 10
+
+Conexão: 48 - 29
+Custo: 3069
+Grupos independentes restantes: 9
+
+Conexão: 76 - 62
+Custo: 3250
+Grupos independentes restantes: 8
+
+Conexão: 63 - 66
+Custo: 3503
+Grupos independentes restantes: 7
+
+Conexão: 46 - 26
+Custo: 3734
+Grupos independentes restantes: 6
+
+Conexão: 72 - 78
+Custo: 3900
+Grupos independentes restantes: 5
+
+Conexão: 94 - 60
+Custo: 4034
+Grupos independentes restantes: 4
+
+Conexão: 85 - 57
+Custo: 4326
+Grupos independentes restantes: 3
+
+Conexão: 37 - 40
+Custo: 4472
+Grupos independentes restantes: 2
+

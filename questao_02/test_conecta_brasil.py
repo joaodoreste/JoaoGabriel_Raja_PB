@@ -212,6 +212,19 @@ class TestConectaBrasil(unittest.TestCase):
                 (resultados / "componentes.json").exists()
             )
 
+            historico = resultados / "historico.txt"
+            self.assertTrue(historico.exists())
+
+            self.assertEqual(
+                historico.read_text(encoding="utf-8"),
+                "Conexão: 1 - 2\n"
+                "Custo: 10\n"
+                "Grupos independentes restantes: 2\n\n"
+                "Conexão: 2 - 3\n"
+                "Custo: 20\n"
+                "Grupos independentes restantes: 1\n\n"
+            )
+
             with (resultados / "relatorio.json").open(
                 encoding="utf-8"
             ) as arquivo:

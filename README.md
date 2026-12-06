@@ -722,8 +722,8 @@ Os relatórios técnicos apresentam a fundamentação teórica,
 a implementação, a análise de complexidade, os resultados
 experimentais e as conclusões de cada operação.
 
-- [Relatório Técnico — Questão 1: Operação Sentinela](questao_01/relatorio_questao_01.pdf)
-- [Relatório Técnico — Questão 2: Operação Conecta Brasil](questao_02/relatorio_questao_02.pdf)
+- [Relatório Técnico — Questão 1: Operação Sentinela](relatorios/relatorio_questao_01.pdf)
+- [Relatório Técnico — Questão 2: Operação Conecta Brasil](relatorios/relatorio_questao_02.pdf)
 
 ## 11. Conclusão
 

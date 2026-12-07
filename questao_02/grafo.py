@@ -29,6 +29,7 @@ class Grafo:
         if custo <= 0:
             raise ValueError("O custo deve ser positivo.")
 
+        # Guarda as duas cidades da conexão e o custo de ligá-las.
         aresta = Aresta(origem, destino, custo)
 
         self.arestas.append(aresta)
@@ -47,6 +48,7 @@ class Grafo:
             if len(cabecalho) != 2:
                 raise ValueError("Cabeçalho inválido.")
 
+            # A primeira linha informa quantas cidades e conexões esperar.
             vertices, arestas = map(int, cabecalho)
 
             if arestas < 0:

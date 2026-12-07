@@ -23,6 +23,7 @@ class Relatorio:
 
         self.metricas["verificacoes_definitivas"] += 1
 
+        # Se o banco descartar um ID indicado pelo filtro, conta um alarme falso.
         if encontrado:
             self.metricas["identificadores_encontrados"] += 1
         else:
@@ -30,6 +31,7 @@ class Relatorio:
 
     def consolidar(self):
 
+        # Um ID ausente pode ter sido dispensado ou gerado um alarme falso.
         desconhecidos = (
             self.metricas["consultas_dispensadas"]
             + self.metricas["alarmes_falsos"]

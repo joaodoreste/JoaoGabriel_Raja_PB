@@ -5,6 +5,7 @@ from pathlib import Path
 
 def gerar_historico(caminho, quantidade):
     with caminho.open("w", encoding="utf-8") as arquivo:
+        # Cria os IDs do histórico em sequência, começando pelo zero.
         for i in range(quantidade):
             arquivo.write(f"USR-{i:08X}\n")
 
@@ -15,21 +16,16 @@ def gerar_consultas(caminho, historico, quantidade,
     gerador = random.Random(seed)
 
     conhecidos = int(quantidade * percentual_conhecidos)
-    desconhecidos = quantidade - conhecidos
 
     with caminho.open("w", encoding="utf-8") as arquivo:
-        for _ in range(quantidade):
-
-            restantes = conhecidos + desconhecidos
+        # Sorteia entre as consultas restantes até completar a cota de conhecidos.
+        for restantes in range(quantidade, 0, -1):
 
             if gerador.randrange(restantes) < conhecidos:
                 identificador = gerador.randrange(historico)
                 conhecidos -= 1
             else:
-                identificador = gerador.randrange(
-                    historico, historico * 2
-                )
-                desconhecidos -= 1
+                identificador = gerador.randrange(historico, historico * 2)
 
             arquivo.write(f"USR-{identificador:08X}\n")
 

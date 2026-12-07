@@ -23,6 +23,7 @@ class TestBloomFilter(unittest.TestCase):
 
         self.assertFalse(bloom.consultar("USR-001"))
 
+    # Confere se o filtro reconhece todos os IDs inseridos.
     def test_ausencia_de_falsos_negativos(self):
         bloom = BloomFilter(10000, 0.01)
 

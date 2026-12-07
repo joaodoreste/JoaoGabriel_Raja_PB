@@ -5,6 +5,7 @@ class UnionFind:
             raise ValueError("A quantidade de vértices deve ser positiva.")
 
         self.quantidade_vertices = quantidade_vertices
+        # No início, cada cidade representa seu próprio grupo.
         self.pai = list(range(quantidade_vertices + 1))
         self.tamanho = [1] * (quantidade_vertices + 1)
         self.tamanho[0] = 0
@@ -14,8 +15,10 @@ class UnionFind:
         if not 1 <= vertice <= self.quantidade_vertices:
             raise ValueError("Vértice inválido.")
 
+        # Encurta o caminho até a cidade que representa o grupo.
         while self.pai[vertice] != vertice:
-            self.pai[vertice] = self.pai[self.pai[vertice]]
+            pai = self.pai[vertice]
+            self.pai[vertice] = self.pai[pai]
             vertice = self.pai[vertice]
 
         return vertice
@@ -27,6 +30,7 @@ class UnionFind:
         if raiz_a == raiz_b:
             return False
 
+        # Liga o grupo menor ao maior para manter os caminhos curtos.
         if self.tamanho[raiz_a] < self.tamanho[raiz_b]:
             raiz_a, raiz_b = raiz_b, raiz_a
 

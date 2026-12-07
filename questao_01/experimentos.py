@@ -5,6 +5,7 @@ from pathlib import Path
 from sentinela import Sentinela
 
 
+# Cada configuração define uma taxa desejada de falsos positivos.
 CONFIGURACOES = {
     "A": 0.05,
     "B": 0.01,
@@ -52,10 +53,11 @@ def salvar_comparativo(resultados, caminho):
     with caminho.open("w", encoding="utf-8", newline="") as arquivo:
         escritor = csv.DictWriter(
             arquivo,
-            fieldnames=list(resultados[0].keys())
+            fieldnames=list(resultados[0])
         )
 
         escritor.writeheader()
+        # Grava uma linha por configuração para comparar as métricas.
         escritor.writerows(resultados)
 
 
@@ -68,7 +70,7 @@ def main():
     parser.add_argument("--historico", default="dados/historico.txt")
     parser.add_argument("--consultas", default="dados/consultas.txt")
     parser.add_argument("--banco", default="dados/sentinela.db")
-    parser.add_argument("--resultados", default="resultados")
+    parser.add_argument("--resultados", default="resultados_experimentos")
 
     args = parser.parse_args()
 

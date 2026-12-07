@@ -16,6 +16,7 @@
 
 # Questão 1 - Resultados individuais das consultas
 /questao_01/resultados/**/consultas_resultado.txt
+/questao_01/resultados_experimentos/**/consultas_resultado.txt
 
 # Questão 2 - Redes geradas para experimentos
 /questao_02/dados/rede_*.txt

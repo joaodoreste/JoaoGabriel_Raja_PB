@@ -37,6 +37,7 @@ def main():
 
     print("\nCarregando e processando a rede...")
 
+    # Lê a rede e calcula quais conexões usar.
     metricas = conecta.executar(args.rede)
 
     print(f"\nMunicípios analisados: {metricas['quantidade_vertices']}")
@@ -66,6 +67,7 @@ def main():
         f"{metricas['custo_total_original']}"
     )
 
+    # Se todas as cidades ficaram ligadas, mostra a economia da rede.
     if metricas["rede_conectada"]:
         print(f"Economia obtida: {metricas['economia']}")
 
@@ -95,6 +97,7 @@ def main():
 
     conecta.gerar_relatorios(args.resultados)
 
+    # Responde usando os grupos que o Kruskal já calculou.
     if args.consultar:
         print("\n=== CONSULTAS DE CONECTIVIDADE ===\n")
 

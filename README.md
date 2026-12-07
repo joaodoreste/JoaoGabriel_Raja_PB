@@ -263,18 +263,21 @@ O armazenamento definitivo no SQLite possui custo adicional.
 
 ### 5.11. Arquivos de resultados
 
-Os resultados estão disponíveis em:
+O `main.py` grava a execução individual em `resultados/`. O `experimentos.py` grava a comparação em `resultados_experimentos/`.
 
 ```text
 questao_01/resultados/
+├── consultas_resultado.txt
+└── relatorio.json
+
+questao_01/resultados_experimentos/
 ├── configuracao_A/
 ├── configuracao_B/
 ├── configuracao_C/
-├── comparativo.csv
-└── relatorio.json
+└── comparativo.csv
 ```
 
-[Visualizar comparativo da Questão 1](questao_01/resultados/comparativo.csv)
+[Visualizar comparativo da Questão 1](questao_01/resultados_experimentos/comparativo.csv)
 
 ---
 
@@ -584,6 +587,12 @@ Onde:
 
 ```text
 questao_02/resultados/
+├── componentes.json
+├── decisoes.csv
+├── historico.txt
+└── relatorio.json
+
+questao_02/resultados_experimentos/
 ├── cenario_A/
 │   ├── componentes.json
 │   ├── decisoes.csv
@@ -604,11 +613,7 @@ questao_02/resultados/
 │   ├── decisoes.csv
 │   ├── historico.txt
 │   └── relatorio.json
-├── comparativo.csv
-├── componentes.json
-├── decisoes.csv
-├── historico.txt
-└── relatorio.json
+└── comparativo.csv
 ```
 
 Descrição dos arquivos:
@@ -647,12 +652,12 @@ Os históricos foram gerados e conferidos para todos os cenários:
 | C | 49.999 |
 | D | 98 |
 
-- [Visualizar comparativo da Questão 2](questao_02/resultados/comparativo.csv)
+- [Visualizar comparativo da Questão 2](questao_02/resultados_experimentos/comparativo.csv)
 - [Visualizar histórico do exemplo](questao_02/resultados/historico.txt)
-- [Visualizar histórico do cenário A](questao_02/resultados/cenario_A/historico.txt)
-- [Visualizar histórico do cenário B](questao_02/resultados/cenario_B/historico.txt)
-- [Visualizar histórico do cenário C](questao_02/resultados/cenario_C/historico.txt)
-- [Visualizar histórico do cenário D](questao_02/resultados/cenario_D/historico.txt)
+- [Visualizar histórico do cenário A](questao_02/resultados_experimentos/cenario_A/historico.txt)
+- [Visualizar histórico do cenário B](questao_02/resultados_experimentos/cenario_B/historico.txt)
+- [Visualizar histórico do cenário C](questao_02/resultados_experimentos/cenario_C/historico.txt)
+- [Visualizar histórico do cenário D](questao_02/resultados_experimentos/cenario_D/historico.txt)
 
 ---
 

@@ -21,6 +21,7 @@ class Repositorio:
 
     def inserir_lote(self, identificadores):
 
+        # Insere o lote no banco e ignora IDs repetidos.
         self.conexao.executemany(
             """
             INSERT OR IGNORE INTO identificadores
@@ -34,14 +35,11 @@ class Repositorio:
     def consultar(self, identificador: str) -> bool:
 
         cursor = self.conexao.execute(
-            """
-            SELECT 1
-            FROM identificadores
-            WHERE identificador = ?
-            """,
+            "SELECT 1 FROM identificadores WHERE identificador = ?",
             (identificador,)
         )
 
+        # Uma linha na resposta confirma que o ID está no banco.
         return cursor.fetchone() is not None
 
     def quantidade_registros(self) -> int:
@@ -54,9 +52,7 @@ class Repositorio:
 
     def limpar(self):
 
-        self.conexao.execute(
-            "DELETE FROM identificadores"
-        )
+        self.conexao.execute("DELETE FROM identificadores")
 
         self.conexao.commit()
 

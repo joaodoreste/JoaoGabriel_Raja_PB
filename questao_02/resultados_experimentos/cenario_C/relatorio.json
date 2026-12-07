@@ -9,11 +9,11 @@
     "custo_minimo": 60023815,
     "economia": 1190327169,
     "percentual_economia": 95.19944273503287,
-    "tempo_execucao_segundos": 0.31310141703579575,
-    "tempo_carregamento_segundos": 0.921411040937528,
-    "tempo_total_segundos": 1.2413839579094201,
-    "memoria_atual_bytes": 68319171,
-    "memoria_pico_bytes": 70319235,
-    "memoria_atual_mib": 65.1542387008667,
-    "memoria_pico_mib": 67.06164836883545
+    "tempo_execucao_segundos": 0.24463120801374316,
+    "tempo_carregamento_segundos": 0.9045567919965833,
+    "tempo_total_segundos": 1.1561984999570996,
+    "memoria_atual_bytes": 68319143,
+    "memoria_pico_bytes": 70319207,
+    "memoria_atual_mib": 65.15421199798584,
+    "memoria_pico_mib": 67.06162166595459
 }

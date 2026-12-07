@@ -41,6 +41,7 @@ class Sentinela:
                 lote.append(identificador)
                 total += 1
 
+                # Grava vários IDs por transação no SQLite.
                 if len(lote) >= 10000:
                     self.repositorio.inserir_lote(lote)
                     lote.clear()
@@ -57,11 +58,7 @@ class Sentinela:
         return total
 
     def consultar(self, identificador):
-        possivelmente_conhecido = self.bloom.consultar(
-            identificador
-        )
-
-        if not possivelmente_conhecido:
+        if not self.bloom.consultar(identificador):
             self.relatorio.registrar(False)
 
             return (
@@ -69,6 +66,7 @@ class Sentinela:
                 "DISPENSADA"
             )
 
+        # O filtro apontou uma possível presença. O banco confirma.
         encontrado = self.repositorio.consultar(identificador)
 
         self.relatorio.registrar(True, encontrado)
@@ -102,6 +100,7 @@ class Sentinela:
 
     def formatar_consulta(self, identificador: str) -> str:
         classificacao, verificacao = self.consultar(identificador)
+        # Só marca como suspeito o ID confirmado no histórico.
         status = "SUSPEITO" if verificacao == "ENCONTRADO" else "NÃO SUSPEITO"
 
         return (

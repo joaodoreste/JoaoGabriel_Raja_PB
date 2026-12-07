@@ -40,7 +40,7 @@ def salvar_comparativo(resultados, caminho):
 
         escritor = csv.DictWriter(
             arquivo,
-            fieldnames=list(resultados[0].keys())
+            fieldnames=list(resultados[0])
         )
 
         escritor.writeheader()
@@ -59,13 +59,14 @@ def main():
 
     parser.add_argument(
         "--resultados",
-        default="resultados"
+        default="resultados_experimentos"
     )
 
     args = parser.parse_args()
 
     resultados = []
 
+    # Executa cada rede e guarda suas métricas para comparar os cenários.
     for nome in CENARIOS:
         metricas = executar_experimento(nome, args)
         resultados.append(metricas)

@@ -32,6 +32,7 @@ class BloomFilter:
 
         digest = hashlib.sha256(dados).digest()
 
+        # Duas partes do hash permitem calcular todas as posições do ID.
         hash1 = int.from_bytes(digest[:16], "big")
         hash2 = int.from_bytes(digest[16:], "big")
 
@@ -42,18 +43,18 @@ class BloomFilter:
 
         for posicao in self._gerar_hashes(identificador):
 
-            indice_byte = posicao // 8
-            indice_bit = posicao % 8
+            indice_byte, indice_bit = divmod(posicao, 8)
 
+            # Marca o bit correspondente a esta posição do ID.
             self.bits[indice_byte] |= 1 << indice_bit
 
     def consultar(self, identificador: str) -> bool:
 
         for posicao in self._gerar_hashes(identificador):
 
-            indice_byte = posicao // 8
-            indice_bit = posicao % 8
+            indice_byte, indice_bit = divmod(posicao, 8)
 
+            # Um único bit apagado já confirma a ausência do ID.
             if not self.bits[indice_byte] & (1 << indice_bit):
                 return False
 

@@ -89,6 +89,7 @@ class TestKruskal(unittest.TestCase):
         self.assertEqual(len(kruskal.arestas_selecionadas), 2)
         self.assertEqual(kruskal.arestas_descartadas, 1)
 
+    # Confere o resultado quando as conexões disponíveis deixam grupos separados.
     def test_rede_desconectada(self):
         grafo = Grafo(4)
 

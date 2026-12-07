@@ -3,6 +3,7 @@ import random
 from pathlib import Path
 
 
+# Define a quantidade de cidades, de conexões e se a rede é conectada.
 CENARIOS = {
     "A": (100, 500, True),
     "B": (5000, 25000, True),
@@ -11,12 +12,20 @@ CENARIOS = {
 }
 
 
+def gravar_conexao(arquivo, origem, destino, sorteio):
+    # Sorteia o custo da ligação entre as duas cidades.
+    custo = sorteio.randint(1, 10000)
+    arquivo.write(f"{origem} {destino} {custo}\n")
+
+
 def gerar_rede(caminho, vertices, arestas, conectada, seed):
-    rng = random.Random(seed)
+    # Usa a seed para repetir os mesmos sorteios.
+    sorteio = random.Random(seed)
 
     caminho = Path(caminho)
     caminho.parent.mkdir(parents=True, exist_ok=True)
 
+    # Coloca as cidades em um grupo ou divide a rede em dois grupos.
     if conectada:
         grupos = [list(range(1, vertices + 1))]
     else:
@@ -27,36 +36,25 @@ def gerar_rede(caminho, vertices, arestas, conectada, seed):
             list(range(metade + 1, vertices + 1))
         ]
 
-    quantidade_gerada = 0
-
     with caminho.open("w", encoding="utf-8") as arquivo:
+        # Grava o total de cidades e conexões na primeira linha.
         arquivo.write(f"{vertices} {arestas}\n")
 
         for grupo in grupos:
-            rng.shuffle(grupo)
+            sorteio.shuffle(grupo)
 
-            for i in range(1, len(grupo)):
-                origem = grupo[i]
-                destino = grupo[rng.randrange(i)]
-                custo = rng.randint(1, 10000)
+            # Liga cada cidade a outra que já apareceu na lista.
+            for indice in range(1, len(grupo)):
+                cidade = grupo[indice]
+                indice_anterior = sorteio.randrange(indice)
+                gravar_conexao(arquivo, cidade, grupo[indice_anterior], sorteio)
 
-                arquivo.write(
-                    f"{origem} {destino} {custo}\n"
-                )
-
-                quantidade_gerada += 1
-
-        while quantidade_gerada < arestas:
-            grupo = rng.choice(grupos)
-
-            origem, destino = rng.sample(grupo, 2)
-            custo = rng.randint(1, 10000)
-
-            arquivo.write(
-                f"{origem} {destino} {custo}\n"
-            )
-
-            quantidade_gerada += 1
+        # A primeira cidade de cada grupo já entrou sem precisar de conexão.
+        conexoes_iniciais = vertices - len(grupos)
+        for _ in range(arestas - conexoes_iniciais):
+            grupo = sorteio.choice(grupos)
+            origem, destino = sorteio.sample(grupo, 2)
+            gravar_conexao(arquivo, origem, destino, sorteio)
 
 
 def main():
@@ -64,16 +62,8 @@ def main():
         description="Gerador de redes da Operação Conecta Brasil"
     )
 
-    parser.add_argument(
-        "--saida",
-        default="dados"
-    )
-
-    parser.add_argument(
-        "--seed",
-        type=int,
-        default=42
-    )
+    parser.add_argument("--saida", default="dados")
+    parser.add_argument("--seed", type=int, default=42)
 
     args = parser.parse_args()
 
@@ -81,18 +71,13 @@ def main():
 
     print("=== GERAÇÃO DE REDES ===")
 
+    # Gera um arquivo para cada cenário.
     for nome, configuracao in CENARIOS.items():
         vertices, arestas, conectada = configuracao
 
         caminho = pasta / f"rede_{nome}.txt"
 
-        gerar_rede(
-            caminho,
-            vertices,
-            arestas,
-            conectada,
-            args.seed
-        )
+        gerar_rede(caminho, vertices, arestas, conectada, args.seed)
 
         print(f"\nCenário {nome}")
         print(f"Cidades: {vertices}")

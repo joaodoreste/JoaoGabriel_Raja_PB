@@ -21,6 +21,7 @@ class Relatorio:
         economia = None
         percentual_economia = None
 
+        # Calcula a economia quando a rede alcança todas as cidades.
         if rede_conectada:
             economia = custo_total - custo_minimo
 
@@ -35,9 +36,7 @@ class Relatorio:
             "arestas_selecionadas": len(
                 self.kruskal.arestas_selecionadas
             ),
-            "arestas_descartadas": (
-                self.kruskal.arestas_descartadas
-            ),
+            "arestas_descartadas": self.kruskal.arestas_descartadas,
             "rede_conectada": rede_conectada,
             "quantidade_componentes": (
                 self.kruskal.union_find.quantidade_componentes()
@@ -46,9 +45,7 @@ class Relatorio:
             "custo_minimo": custo_minimo,
             "economia": economia,
             "percentual_economia": percentual_economia,
-            "tempo_execucao_segundos": (
-                self.kruskal.tempo_execucao
-            )
+            "tempo_execucao_segundos": self.kruskal.tempo_execucao
         }
 
         return self.metricas
@@ -114,6 +111,7 @@ class Relatorio:
         caminho = Path(caminho)
         caminho.parent.mkdir(parents=True, exist_ok=True)
 
+        # Reúne as cidades que ficaram ligadas por algum caminho.
         componentes = self.kruskal.obter_componentes()
 
         with caminho.open("w", encoding="utf-8") as arquivo:

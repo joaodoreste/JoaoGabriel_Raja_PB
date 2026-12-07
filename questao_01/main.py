@@ -35,14 +35,17 @@ def main():
         print("=== OPERAÇÃO SENTINELA ===")
 
         print("\nCarregando registros históricos...")
+        # Carrega os IDs que servirão de referência para as consultas.
         sentinela.carregar_historico(args.historico)
 
+        # IDs no terminal usam a mesma classificação da consulta em lote.
         if args.consultar:
             for identificador in args.consultar:
                 print(f"\n{sentinela.formatar_consulta(identificador)}")
             return
 
         print("\nProcessando consultas...")
+        # Lê o arquivo de consultas e grava o resultado de cada ID.
         sentinela.processar_consultas(
             args.consultas,
             resultados / "consultas_resultado.txt"

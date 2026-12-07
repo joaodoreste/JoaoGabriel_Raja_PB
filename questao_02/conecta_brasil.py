@@ -15,6 +15,7 @@ class ConectaBrasil:
         self.relatorio = None
 
     def executar(self, caminho_rede):
+        # Mede a memória usada pelo Python durante a leitura e o cálculo da rede.
         tracemalloc.start()
 
         try:
@@ -24,6 +25,7 @@ class ConectaBrasil:
 
             tempo_carregamento = perf_counter() - inicio
 
+            # Seleciona as conexões de menor custo entre os grupos.
             self.kruskal = Kruskal(self.grafo)
             self.kruskal.executar()
 

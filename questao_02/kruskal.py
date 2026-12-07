@@ -29,6 +29,7 @@ class Kruskal:
         self.custo_minimo = 0
         self.arestas_descartadas = 0
 
+        # Começa pelas conexões mais baratas.
         arestas_ordenadas = sorted(
             self.grafo.arestas,
             key=lambda aresta: aresta.custo
@@ -42,8 +43,8 @@ class Kruskal:
             raiz_origem = self.union_find.find(origem)
             raiz_destino = self.union_find.find(destino)
 
+            # Cidades no mesmo grupo já têm um caminho entre elas.
             if raiz_origem == raiz_destino:
-                self.arestas_descartadas += 1
                 continue
 
             tamanho_origem = (
@@ -54,6 +55,7 @@ class Kruskal:
                 self.union_find.tamanho_componente(destino)
             )
 
+            # A conexão escolhida passa a ligar os dois grupos.
             self.union_find.union(origem, destino)
 
             self.arestas_selecionadas.append(aresta)
@@ -96,9 +98,7 @@ class Kruskal:
     def obter_componentes(self):
         componentes = {}
 
-        for vertice in range(
-            1, self.grafo.quantidade_vertices + 1
-        ):
+        for vertice in range(1, self.grafo.quantidade_vertices + 1):
             raiz = self.union_find.find(vertice)
 
             componentes.setdefault(raiz, []).append(vertice)

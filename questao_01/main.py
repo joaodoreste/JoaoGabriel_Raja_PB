@@ -15,6 +15,12 @@ def main():
     parser.add_argument("--taxa-erro", type=float, default=0.01)
     parser.add_argument("--banco", default="dados/sentinela.db")
     parser.add_argument("--resultados", default="resultados")
+    parser.add_argument(
+        "--consultar",
+        nargs="+",
+        metavar="ID",
+        help="Consulta um ou mais identificadores e exibe o resultado no terminal."
+    )
 
     args = parser.parse_args()
     resultados = Path(args.resultados)
@@ -30,6 +36,11 @@ def main():
 
         print("\nCarregando registros históricos...")
         sentinela.carregar_historico(args.historico)
+
+        if args.consultar:
+            for identificador in args.consultar:
+                print(f"\n{sentinela.formatar_consulta(identificador)}")
+            return
 
         print("\nProcessando consultas...")
         sentinela.processar_consultas(

@@ -93,20 +93,23 @@ class Sentinela:
                 if not identificador:
                     continue
 
-                classificacao, verificacao = self.consultar(
-                    identificador
-                )
-
-                resultado.write(
-                    f"{identificador}\n"
-                    f"Classificação: {classificacao}\n"
-                    f"Verificação definitiva: {verificacao}\n\n"
-                )
+                resultado.write(self.formatar_consulta(identificador) + "\n\n")
 
         self.relatorio.adicionar_metricas({
             "tempo_consultas_segundos":
                 time.perf_counter() - inicio
         })
+
+    def formatar_consulta(self, identificador: str) -> str:
+        classificacao, verificacao = self.consultar(identificador)
+        status = "SUSPEITO" if verificacao == "ENCONTRADO" else "NÃO SUSPEITO"
+
+        return (
+            f"{identificador}\n"
+            f"Classificação: {classificacao}\n"
+            f"Verificação definitiva: {verificacao}\n"
+            f"Resultado: {status}"
+        )
 
     def gerar_relatorio(self, caminho):
         self.relatorio.consolidar()

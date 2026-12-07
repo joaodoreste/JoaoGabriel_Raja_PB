@@ -1,0 +1,19 @@
+{
+    "quantidade_vertices": 4,
+    "quantidade_arestas": 5,
+    "arestas_selecionadas": 3,
+    "arestas_descartadas": 2,
+    "rede_conectada": true,
+    "quantidade_componentes": 1,
+    "custo_total_original": 24,
+    "custo_minimo": 6,
+    "economia": 18,
+    "percentual_economia": 75.0,
+    "tempo_execucao_segundos": 1.579208765178919e-05,
+    "tempo_carregamento_segundos": 0.00036912504583597183,
+    "tempo_total_segundos": 0.00039000005926936865,
+    "memoria_atual_bytes": 2843,
+    "memoria_pico_bytes": 142743,
+    "memoria_atual_mib": 0.0027112960815429688,
+    "memoria_pico_mib": 0.13613033294677734
+}

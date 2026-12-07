@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Avaliação do professor" type="ShConfigurationType">
+    <option name="SCRIPT_PATH" value="$PROJECT_DIR$/testar_avaliacao.sh" />
+    <option name="SCRIPT_WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="INTERPRETER_PATH" value="/bin/sh" />
+    <option name="EXECUTE_IN_TERMINAL" value="false" />
+    <method v="2" />
+  </configuration>
+</component>

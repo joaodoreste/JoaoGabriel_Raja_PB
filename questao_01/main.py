@@ -5,16 +5,18 @@ from sentinela import Sentinela
 
 
 def main():
+    pasta = Path(__file__).resolve().parent
+    caso = pasta.parent / "avaliacao-final-testes" / "q1_sentinela" / "grandes" / "grande_200k_100k"
     parser = argparse.ArgumentParser(
         description="Operação Sentinela"
     )
 
-    parser.add_argument("--historico", default="dados/historico.txt")
-    parser.add_argument("--consultas", default="dados/consultas.txt")
+    parser.add_argument("--historico", default=caso / "historico.txt")
+    parser.add_argument("--consultas", default=caso / "consultas.txt")
     parser.add_argument("--capacidade", type=int, default=2000000)
     parser.add_argument("--taxa-erro", type=float, default=0.01)
-    parser.add_argument("--banco", default="dados/sentinela.db")
-    parser.add_argument("--resultados", default="resultados")
+    parser.add_argument("--banco", default=":memory:")
+    parser.add_argument("--resultados", default=pasta / "resultados" / caso.name)
     parser.add_argument(
         "--consultar",
         nargs="+",
@@ -33,6 +35,8 @@ def main():
 
     try:
         print("=== OPERAÇÃO SENTINELA ===")
+        print(f"Histórico: {args.historico}")
+        print(f"Consultas: {args.consultas}")
 
         print("\nCarregando registros históricos...")
         # Carrega os IDs que servirão de referência para as consultas.

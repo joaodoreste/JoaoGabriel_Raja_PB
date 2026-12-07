@@ -30,7 +30,6 @@ class UnionFind:
         if raiz_a == raiz_b:
             return False
 
-        # Liga o grupo menor ao maior para manter os caminhos curtos.
         if self.tamanho[raiz_a] < self.tamanho[raiz_b]:
             raiz_a, raiz_b = raiz_b, raiz_a
 

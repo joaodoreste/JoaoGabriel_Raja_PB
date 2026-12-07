@@ -1,0 +1,5 @@
+etapa,origem,destino,custo,grupo_origem,grupo_destino,tamanho_grupo_origem,tamanho_grupo_destino,novo_grupo,custo_acumulado,grupos_restantes
+1,1,2,1,1,2,1,1,1,1,4
+2,2,3,1,1,3,2,1,1,2,3
+3,3,4,10,1,4,3,1,1,12,2
+4,4,5,10,1,5,4,1,1,22,1

@@ -27,9 +27,7 @@ class BloomFilter:
         self.bits = bytearray((self.tamanho + 7) // 8)
 
     def _gerar_hashes(self, identificador: str):
-
         dados = identificador.encode("utf-8")
-
         digest = hashlib.sha256(dados).digest()
 
         # Duas partes do hash permitem calcular todas as posições do ID.
@@ -49,7 +47,7 @@ class BloomFilter:
             self.bits[indice_byte] |= 1 << indice_bit
 
     def consultar(self, identificador: str) -> bool:
-
+            #tamanho do pulo
         for posicao in self._gerar_hashes(identificador):
 
             indice_byte, indice_bit = divmod(posicao, 8)

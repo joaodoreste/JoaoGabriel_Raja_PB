@@ -1,0 +1,20 @@
+{
+    "total_consultas": 100000,
+    "consultas_dispensadas": 80000,
+    "verificacoes_definitivas": 20000,
+    "identificadores_encontrados": 20000,
+    "alarmes_falsos": 0,
+    "registros_historicos": 200000,
+    "tempo_carregamento_segundos": 0.3246084169950336,
+    "tempo_consultas_segundos": 0.11783695907797664,
+    "identificadores_desconhecidos": 80000,
+    "taxa_observada_alarmes_falsos": 0.0,
+    "percentual_consultas_dispensadas": 80.0,
+    "capacidade_configurada": 2000000,
+    "taxa_desejada_alarmes_falsos": 0.01,
+    "quantidade_bits": 19170117,
+    "quantidade_hashes": 7,
+    "memoria_bytes": 2396265,
+    "memoria_mib": 2.2852563858032227,
+    "memoria_bytearray_com_overhead": 2396322
+}

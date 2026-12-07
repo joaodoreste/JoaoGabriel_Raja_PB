@@ -1,22 +1,25 @@
 import argparse
+from pathlib import Path
 
 from conecta_brasil import ConectaBrasil
 
 
 def main():
+    pasta = Path(__file__).resolve().parent
+    caso = pasta.parent / "avaliacao-final-testes" / "q2_conecta" / "fixos" / "04_desconectada_com_isolado"
     parser = argparse.ArgumentParser(
         description="Operação Conecta Brasil"
     )
 
     parser.add_argument(
         "--rede",
-        default="dados/rede.txt",
+        default=caso / "rede.txt",
         help="Caminho do arquivo de entrada da rede."
     )
 
     parser.add_argument(
         "--resultados",
-        default="resultados",
+        default=pasta / "resultados" / caso.name,
         help="Diretório dos relatórios gerados."
     )
 
@@ -32,6 +35,7 @@ def main():
     args = parser.parse_args()
 
     print("=== OPERAÇÃO CONECTA BRASIL ===")
+    print(f"Rede: {args.rede}")
 
     conecta = ConectaBrasil()
 
